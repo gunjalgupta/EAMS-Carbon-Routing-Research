@@ -1,0 +1,36 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+results/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/live/
+.DS_Store
+
+cat >> .gitignore <<'EOF'
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Local system files
+.DS_Store
+.idea/
+.vscode/
+
+# Generated experiment results
+
+backups/
+*.log
+
+# Temporary archives
+*.zip
+*.tar.gz
+EOF

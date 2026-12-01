@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying paper."
+title: "EAMS: carbon-aware traffic steering for multi-region microservices (simulator and experiments)"
+type: software
+license: MIT
+# Author names are intentionally omitted while the paper is under double-blind review.
+authors:
+  - name: "EAMS authors"

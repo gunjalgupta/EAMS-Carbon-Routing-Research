@@ -1,0 +1,67 @@
+# REAL configuration - the scenario for the paper.
+# Requires data/processed/carbon_hourly.csv, built from the free Electricity Maps
+# hourly datasets (see data/README.md):
+#   python scripts/prepare_electricitymaps.py --config configs/real.yaml
+# Before reporting numbers, also replace:
+#   - network.model geo  -> csv with MEASURED inter-region RTTs (data/processed/rtt_ms.csv)
+#   - energy.dynamic_watts_per_busy_core with a cited value
+#   - region price values with your pricing source
+# demo_mean / demo_amp are ignored when carbon.source is electricitymaps_csv.
+# Five zones = the free tier's five dataset downloads. To add Oregon
+# (us-west-2, zone US-NW-BPAT), copy its line from configs/demo.yaml and add the
+# matching column to data/rtt_template.csv.
+
+name: real
+start: "2024-01-01T00:00:00Z"
+days: 90                   # whole year: 366 (2024 is a leap year); takes ~4x longer
+epoch_minutes: 15          # control epoch: one routing plan per epoch
+rho_max: 0.8               # capacity headroom used by eligibility + capacity constraints
+
+carbon:
+  source: processed_csv
+  csv: data/processed/carbon_hourly.csv
+  signal: direct           # used by prepare_electricitymaps.py: direct (operational) | lca
+  seed: 1
+  observation_lag_hours: 1 # controller sees the previous hour's value (no peeking)
+  observation_noise_rel: 0.0
+
+regions:                   # cores = capacity reserved for this application per region
+  - {id: us-east-1,    name: N. Virginia, zone: US-MIDA-PJM, lat: 39.04, lon: -77.49,  cores: 64, pue: 1.15, price: 1.00, demo_mean: 380, demo_amp: 0.10}
+  - {id: ca-central-1, name: Montreal,    zone: CA-QC,       lat: 45.50, lon: -73.57,  cores: 32, pue: 1.15, price: 1.08, demo_mean: 35,  demo_amp: 0.10}
+  - {id: eu-central-1, name: Frankfurt,   zone: DE,          lat: 50.11, lon: 8.68,    cores: 64, pue: 1.15, price: 1.12, demo_mean: 350, demo_amp: 0.20}
+  - {id: eu-west-3,    name: Paris,       zone: FR,          lat: 48.86, lon: 2.35,    cores: 24, pue: 1.15, price: 1.15, demo_mean: 45,  demo_amp: 0.20}
+  - {id: eu-north-1,   name: Stockholm,   zone: SE-SE3,      lat: 59.33, lon: 18.07,   cores: 24, pue: 1.15, price: 1.05, demo_mean: 25,  demo_amp: 0.20}
+
+users:                     # where requests enter (ingress / user population)
+  - {id: users-us-east, lat: 40.71, lon: -74.00, utc_offset_h: -5, peak_rps: 1500}
+  - {id: users-eu-west, lat: 51.51, lon: -0.13,  utc_offset_h: 0,  peak_rps: 1500}
+
+services:                  # cpu_ms = mean service time; share = fraction of requests
+  - {id: api,      cpu_ms: 15, slo_p95_ms: 100, share: 0.60}
+  - {id: search,   cpu_ms: 40, slo_p95_ms: 150, share: 0.25}
+  - {id: checkout, cpu_ms: 25, slo_p95_ms: 200, share: 0.15}
+
+network:
+  model: geo               # geo | matrix | csv  (csv: measured RTTs, recommended for the paper)
+  fibre_km_per_ms: 200
+  route_inflation: 1.6
+  base_ms: 2
+  # csv: data/processed/rtt_ms.csv
+
+workload:
+  source: synthetic        # synthetic | azure_functions
+  seed: 7
+  noise_rel: 0.05
+  weekend_drop: 0.3
+
+energy:
+  dynamic_watts_per_busy_core: 8.0   # replace with a cited value for your hardware
+
+policy:                    # EAMS defaults (see eams/policies.py PolicyConfig)
+  estimator: ema
+  half_life_h: 3
+  hysteresis_rel: 0.02
+  switch_penalty: 0.5
+  cost_budget_mult: 1.15
+  lp_every: 4
+  lp_trigger_rel: 0.10

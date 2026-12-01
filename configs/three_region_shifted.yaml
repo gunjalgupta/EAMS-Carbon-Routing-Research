@@ -1,0 +1,45 @@
+# Simple three-region scenario with constructed carbon traces.
+# - 3 regions whose carbon traces are built from ONE base trace by time-shift,
+#   scaling to target means (397.4 / 298.0 / 218.3 gCO2e/kWh) and Gaussian noise
+# - fixed base latencies 50 / 80 / 120 ms, one user population, one service
+# - 250-1,600 requests/hour diurnal demand, weekends -30%
+# Useful as a small sanity-check scenario and to show how constructed traces
+# differ from real per-zone traces (configs/real.yaml). Numbers from it are
+# illustrative only. Shift hours, noise level, cores and cpu_ms are assumptions
+# (a 2,000 req/h single-server capacity would imply ~1.8 s service time,
+# inconsistent with a 150 ms SLO, so a 16-core pool is used instead).
+# Set carbon.base_csv to a processed single-zone file to use a real base trace.
+
+name: three_region_shifted
+start: "2024-01-01T00:00:00Z"
+days: 30
+epoch_minutes: 60
+rho_max: 0.8
+
+carbon:
+  source: shifted_trace
+  seed: 1
+  # base_csv: data/processed/base_trace_US-MIDA-PJM.csv
+  shift_hours: {us-east: 0, us-west: 3, eu-west: -5}
+  noise_rel: 0.05
+  observation_lag_hours: 1
+
+regions:
+  - {id: us-east, name: US-East, zone: synthetic, lat: 0, lon: 0, cores: 16, pue: 1.0, price: 1.00, demo_mean: 397.4}
+  - {id: us-west, name: US-West, zone: synthetic, lat: 0, lon: 0, cores: 16, pue: 1.0, price: 1.10, demo_mean: 298.0}
+  - {id: eu-west, name: EU-West, zone: synthetic, lat: 0, lon: 0, cores: 16, pue: 1.0, price: 1.15, demo_mean: 218.3}
+
+users:
+  - {id: users, lat: 0, lon: 0, utc_offset_h: -5, peak_rps: 0.444}     # 1,600 req/h
+
+services:
+  - {id: service, cpu_ms: 10, slo_p95_ms: 150, share: 1.0}
+
+network:
+  model: matrix
+  matrix_ms:
+    users: {us-east: 50, us-west: 80, eu-west: 120}
+
+workload: {source: synthetic, seed: 7, noise_rel: 0.05, weekend_drop: 0.3}
+energy: {dynamic_watts_per_busy_core: 8.0}
+policy: {estimator: ema, half_life_h: 3, hysteresis_rel: 0.02, switch_penalty: 0.5, cost_budget_mult: 1.15, lp_every: 1, lp_trigger_rel: 0.10, weights: [0.5, 0.3, 0.2]}

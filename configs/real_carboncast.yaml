@@ -1,0 +1,68 @@
+# REAL configuration on open data: hourly carbon intensity from CarbonCast
+# (US EIA + ENTSO-E generation data, 2020-2021). No account needed:
+#   python scripts/prepare_carboncast.py --config configs/real_carboncast.yaml
+# Each region is a cloud location inside that grid's footprint. The grid
+# assignment is an assumption to state in the paper (e.g. Ashburn, VA in PJM;
+# The Dalles / Boardman, OR in BPA). Cloud-provider-neutral region names.
+# Before publishing: replace network.model geo with measured RTTs, cite the
+# per-core power value, and cite or justify the relative prices.
+
+name: real_carboncast
+start: "2021-01-01T00:00:00Z"
+days: 365
+epoch_minutes: 60
+rho_max: 0.8
+
+carbon:
+  source: processed_csv            # hourly CSV built by scripts/prepare_*.py
+  csv: data/processed/carbon_hourly.csv
+  signal: direct
+  seed: 1
+  observation_lag_hours: 1
+  observation_noise_rel: 0.0
+
+regions:
+  - {id: virginia,   name: N. Virginia, zone: PJM,   lat: 39.04, lon: -77.49,  cores: 48, pue: 1.15, price: 1.00}
+  - {id: new-york,   name: New York,    zone: NYISO, lat: 40.71, lon: -74.01,  cores: 48, pue: 1.15, price: 1.10}
+  - {id: boston,     name: Boston,      zone: ISNE,  lat: 42.36, lon: -71.06,  cores: 48, pue: 1.15, price: 1.08}
+  - {id: oregon,     name: Oregon,      zone: BPAT,  lat: 45.60, lon: -121.18, cores: 48, pue: 1.15, price: 1.00}
+  - {id: california, name: California,  zone: CISO,  lat: 37.37, lon: -121.92, cores: 48, pue: 1.15, price: 1.10}
+  - {id: frankfurt,  name: Frankfurt,   zone: DE,    lat: 50.11, lon: 8.68,    cores: 48, pue: 1.15, price: 1.12}
+  - {id: stockholm,  name: Stockholm,   zone: SE,    lat: 59.33, lon: 18.07,   cores: 48, pue: 1.15, price: 1.05}
+  - {id: amsterdam,  name: Netherlands, zone: NL,    lat: 52.37, lon: 4.90,    cores: 48, pue: 1.15, price: 1.10}
+  - {id: warsaw,     name: Warsaw,      zone: PL,    lat: 52.23, lon: 21.01,   cores: 48, pue: 1.15, price: 1.00}
+  - {id: madrid,     name: Madrid,      zone: ES,    lat: 40.42, lon: -3.70,   cores: 48, pue: 1.15, price: 1.05}
+
+users:
+  - {id: users-us-east, lat: 40.71, lon: -74.00, utc_offset_h: -5, peak_rps: 1500}
+  - {id: users-us-west, lat: 37.77, lon: -122.42, utc_offset_h: -8, peak_rps: 800}
+  - {id: users-eu-west, lat: 51.51, lon: -0.13,  utc_offset_h: 0,  peak_rps: 1500}
+
+services:
+  - {id: api,      cpu_ms: 15, slo_p95_ms: 100, share: 0.60}
+  - {id: search,   cpu_ms: 40, slo_p95_ms: 150, share: 0.25}
+  - {id: checkout, cpu_ms: 25, slo_p95_ms: 200, share: 0.15}
+
+network:
+  model: geo
+  fibre_km_per_ms: 200
+  route_inflation: 1.6
+  base_ms: 2
+
+workload:
+  source: synthetic
+  seed: 7
+  noise_rel: 0.05
+  weekend_drop: 0.3
+
+energy:
+  dynamic_watts_per_busy_core: 8.0
+
+policy:
+  estimator: ema
+  half_life_h: 3
+  hysteresis_rel: 0.02
+  switch_penalty: 0.5
+  cost_budget_mult: 1.15
+  lp_every: 2
+  lp_trigger_rel: 0.10
