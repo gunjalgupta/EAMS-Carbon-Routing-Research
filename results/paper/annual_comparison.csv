@@ -1,0 +1,8 @@
+policy,variant,carbon_kg,carbon_reduction_pct,route_changes,stability_pct,p95_mean_ms,slo_viol_req_pct,slo_viol_cell_pct,fallbacks
+Latency-only,baseline,845.68,0.0,4,99.95,79.48,0.77,0,0
+Carbon-only,baseline,405.91,52.0,4766,45.59,103.61,1.08,0,0
+Static-best,baseline,430.56,49.09,0,100.0,109.31,1.07,0,0
+EAMS-greedy,baseline,525.3,37.89,3240,63.01,99.62,1.1,0,0
+EAMS,switch_penalty_0.50,430.03,49.15,16,99.82,114.24,1.09,0,0
+EAMS,switch_penalty_0.20,412.34,51.24,2038,76.74,110.32,1.1,0,0
+Oracle,baseline,402.42,52.42,4918,43.86,105.37,1.09,0,0

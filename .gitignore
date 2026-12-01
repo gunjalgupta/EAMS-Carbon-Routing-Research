@@ -1,36 +1,29 @@
-__pycache__/
-*.pyc
-.venv/
-.pytest_cache/
-results/
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
-data/live/
-.DS_Store
-
-cat >> .gitignore <<'EOF'
-
-# Python
+# Python and local environments
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
 venv/
 .env
-
-# Local system files
+.env.*
 .DS_Store
 .idea/
 .vscode/
 
-# Generated experiment results
-
+# Generated experiment output (except curated paper artifacts)
+results/*
+!results/paper/
+!results/paper/**
 backups/
+.cleanup_backup/
 *.log
-
-# Temporary archives
 *.zip
 *.tar.gz
-EOF
+
+# Downloaded / derived datasets: do not accidentally redistribute
+# Keep existing tracked files as-is; inspect `git ls-files data`.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/live/
