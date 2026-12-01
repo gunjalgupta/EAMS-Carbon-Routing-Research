@@ -196,3 +196,7 @@ bash scripts/cleanup.sh
 Cite this software repository **and** the original [CarbonCast publication](https://github.com/UMass-LIDS/CarbonCast) when using the experiment or dataset. The repository code is MIT-licensed (see [`LICENSE`](LICENSE)); original CarbonCast data are governed by their own license.
 
 **Authors:** Gunjal Gupta and Nikita Goyal. This is an **identified public repository** and should **not** be linked from a double-anonymous conference manuscript unless that venue explicitly permits it. For blind review, create an appropriately anonymized artifact with a separately documented snapshot/commit rather than implying this public URL is anonymous.
+
+## Research artifact completeness
+
+The integrated code includes the core simulator, five supplementary experiment scripts and the `prototype/istio/` proof of concept. The detailed [reproduction guide](REPRODUCIBILITY.md) records the frozen annual commit, CarbonCast source revision, input checksum, seven-policy annual verification, five-seed paired analysis and LP scalability measurements. Supporting **curated run files actually present in this checkout** are inventoried in [`artifacts/research_runs/`](artifacts/research_runs/) after running the artifact collector. Missing data should not be interpreted as published or independently reproduced; upstream CarbonCast CSVs and large annual traces are not redistributed here.

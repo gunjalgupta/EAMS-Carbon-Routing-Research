@@ -1,0 +1,85 @@
+{
+  "description": "Only copied from verified existing local result files; no fabricated or smoke-test data",
+  "frozen_annual_git_commit": "2939f89dec3a0ddab3bb956b442e840029d98454",
+  "files": [
+    {
+      "path": "artifacts/research_runs/multiseed/all_runs.csv",
+      "sha256": "1ba674ff1035a27461f0bddc917086db6ee8594ae575fb8ab966d7f4b89615ec",
+      "bytes": 16203,
+      "source_relative_path": "results/reviewer_multiseed_heldout/all_runs.csv"
+    },
+    {
+      "path": "artifacts/research_runs/multiseed/policy_summary.csv",
+      "sha256": "3a300ec870f20d418aeb9fa3f015cbcee6fcdad4c697aa5670b4b302e3459e98",
+      "bytes": 2558,
+      "source_relative_path": "results/reviewer_multiseed_heldout/policy_summary.csv"
+    },
+    {
+      "path": "artifacts/research_runs/multiseed/paired_differences.csv",
+      "sha256": "d0a59e5bb7c803abbea225385f90d7972b5d299cfa3ed06e78cef18487110b47",
+      "bytes": 1805,
+      "source_relative_path": "results/reviewer_multiseed_heldout/paired_differences.csv"
+    },
+    {
+      "path": "artifacts/research_runs/scalability/summary.csv",
+      "sha256": "88a708dbb9f5dc5d645cc153793ebbd20992f7f98c0a23d1a5454741070651a8",
+      "bytes": 759,
+      "source_relative_path": "results/reviewer_lp_scalability/summary.csv"
+    },
+    {
+      "path": "artifacts/research_runs/scalability/raw_runs.csv",
+      "sha256": "30c6fdb7391b3e922fccb9b802f5760c076a52a48d2a92404247de3b6388d026",
+      "bytes": 1361,
+      "source_relative_path": "results/reviewer_lp_scalability/raw_runs.csv"
+    },
+    {
+      "path": "artifacts/research_runs/ablation/all_results.csv",
+      "sha256": "182a5a5954f460979ae87241c63fc04b803c55387d4d822eeccfed3d7259417d",
+      "bytes": 8971,
+      "source_relative_path": "results/reviewer_ablation/all_results.csv"
+    },
+    {
+      "path": "artifacts/research_runs/ablation/nearest_change_matches.csv",
+      "sha256": "0ea2c0ccabe8b0f6e571c536d3c177a516143e7f865bc612b72234c5f6c8d836",
+      "bytes": 448,
+      "source_relative_path": "results/reviewer_ablation/nearest_change_matches.csv"
+    },
+    {
+      "path": "artifacts/research_runs/recovery/segment_comparison.csv",
+      "sha256": "ca76173abf6718dbcf56b59f9d3d7192c506e188ed7f8fa44eff52638d8f3dc6",
+      "bytes": 7035,
+      "source_relative_path": "results/reviewer_recovery/segment_comparison.csv"
+    },
+    {
+      "path": "artifacts/research_runs/recovery/epoch_trajectories.csv",
+      "sha256": "6e2f3a8daf92e977ee1a0177c907491652f40f838f2add18692919b08da85cd8",
+      "bytes": 300676,
+      "source_relative_path": "results/reviewer_recovery/epoch_trajectories.csv"
+    },
+    {
+      "path": "artifacts/research_runs/verification/independently_verified_pairs.csv",
+      "sha256": "9948882c7b99522a3c5fbfb46366284410b7cf3ab636a391be1bc7834b891758",
+      "bytes": 1845,
+      "source_relative_path": "results/repro_verification/independently_verified_pairs.csv"
+    },
+    {
+      "path": "artifacts/research_runs/verification/independently_verified_summary.csv",
+      "sha256": "dc81a1684a8203c43aff3218f6870d6afb4c12110989263583dd79bd7a56a7af",
+      "bytes": 252,
+      "source_relative_path": "results/repro_verification/independently_verified_summary.csv"
+    },
+    {
+      "path": "artifacts/research_runs/verification/annual_comparison_checks.csv",
+      "sha256": "f3dfc22670e5bd8506c311c7bd9ae0e9048d0370da2ba558235a32317f1aaae3",
+      "bytes": 885,
+      "source_relative_path": "results/repro_verification/annual_comparison_checks.csv"
+    },
+    {
+      "path": "artifacts/research_runs/verification/annual_reproduced.csv",
+      "sha256": "2053e3a260983d047e8f0de110744a3bfe8299e07d0574e031aa6ac9b03edf3a",
+      "bytes": 2688,
+      "source_relative_path": "results/repro_verification/annual_reproduced.csv"
+    }
+  ],
+  "missing_source_paths": []
+}

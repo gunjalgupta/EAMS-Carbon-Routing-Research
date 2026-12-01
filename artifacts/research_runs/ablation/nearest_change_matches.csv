@@ -1,0 +1,3 @@
+eams,eams_reduction_pct,eams_changes,eams_churn_pct,matched_simple,simple_penalty,simple_reduction_pct,simple_changes,simple_churn_pct,change_gap,carbon_difference_pp_eams_minus_simple
+EAMS 0.20,53.05169820342973,37,1.0013336581095575,Simple LP penalty=0.2,0.2,53.253260711953075,45,0.973882717663607,8,-0.20156250852334523
+EAMS 0.50,51.06795231281899,5,0.09974331498544206,Simple LP penalty=0.75,0.75,51.06795231281899,5,0.09974331498544206,0,0.0
