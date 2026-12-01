@@ -1,99 +1,198 @@
 # EAMS — Safe and Stable Carbon-Aware Routing for Interactive Microservices
 
-Research implementation for **“Safe and Stable Carbon-Aware Routing for Interactive Microservices: When Does Time Actually Matter?”**
+**Research implementation** for *Safe and Stable Carbon-Aware Routing for Interactive Microservices: When Does Time Actually Matter?*
 
-EAMS routes interactive requests among ten modeled cloud regions under conservative latency-eligibility, regional capacity and cost constraints. Its controller combines carbon-intensity estimation, a switching-regularized linear program, event-triggered optimization, hysteresis and feasibility checks. The objective is to quantify the **carbon–routing-stability trade-off**, not to claim production-safe carbon reduction.
+EAMS investigates whether hourly carbon-aware request routing can reduce **modeled operational emissions** while respecting analytical latency and capacity constraints and limiting disruptive routing changes. The repository contains (1) a research simulator and optimization policies and (2) a local Kubernetes/Istio proof of concept that translates computed route fractions into weighted HTTP traffic routing.
 
-> **Research scope:** The main annual experiment combines **real historical hourly grid-intensity data (CarbonCast, 2021)** with a **synthetic three-user-region, three-service workload**, an analytical queueing/latency model and an assumed dynamic power model. Reported kilograms are **modeled operational emissions**, not measured datacenter emissions. The Kubernetes/Istio experiment is a local control-plane proof of concept, not a production-scale carbon measurement.
+> **Evidence boundary.** The annual evaluation uses real historical **grid carbon-intensity traces** (CarbonCast, 2021), but **synthetic** microservice demand, analytically estimated network/queueing latency, and assumed CPU energy/PUE. Reported emissions are **modeled**, not measured datacenter CO₂. The three-backend Istio prototype validates local routing actuation, not ten physical cloud regions, production SLOs, or real-world emissions savings.
 
-## Corrected full-year results
+## Main results: 2021 annual experiment
 
-**8,760 hourly epochs; 2021; 10 mapped grids; 365 days; rho_max = 0.8.** Both EAMS settings were evaluated without retuning on the annual window. Results are from the locally reported completed runs; see [`results/paper/annual_comparison.csv`](results/paper/annual_comparison.csv). The `EAMS 0.20` row was produced using the alternate configuration; all other rows use the same scenario settings.
+**8,760 hourly control epochs · 10 mapped electricity grids · 3 user groups · 3 services · capacity utilization cap 0.8.** An independent local rerun of all seven policies reproduced the reported annual values within rounding tolerance using the frozen research revision `2939f89dec3a0ddab3bb956b442e840029d98454`.
 
-| Policy | Modeled CO₂ (kg) | Reduction vs latency-only | Route changes | Cell-level p95 SLO violations |
+| Policy | Modeled emissions (kg CO₂e) | Reduction vs. latency-only | Route-change epochs | Modeled cell-level p95 SLO violations |
 |---|---:|---:|---:|---:|
 | Latency-only | 845.68 | 0.00% | 4 | 0% |
 | Carbon-only | 405.91 | 52.00% | 4,766 | 0% |
 | Static-best (fixed plan) | 430.56 | 49.09% | 0 | 0% |
 | EAMS-greedy | 525.30 | 37.89% | 3,240 | 0% |
-| **EAMS, switch penalty 0.50** | **430.03** | **49.15%** | **16** | **0%** |
-| **EAMS, switch penalty 0.20** | **412.34** | **51.24%** | **2,038** | **0%** |
-| Oracle (true observed evaluation-time intensities) | 402.42 | 52.42% | 4,918 | 0% |
+| EAMS, switching penalty 0.50 | 430.03 | 49.15% | 16 | 0% |
+| **EAMS, switching penalty 0.20** | **412.34** | **51.24%** | **2,038** | **0%** |
+| Oracle (hindsight intensity) | 402.42 | 52.42% | 4,918 | 0% |
 
-The **Oracle–Static-best difference is 3.33 percentage points** in this scenario. EAMS 0.20 makes 58.6% fewer route changes than Oracle but has 1.18 percentage points lower carbon reduction. All policies satisfy the *modeled cell-level* p95 criterion; individual request SLO exceedances remain nonzero (about 0.77–1.10%). Neither observation is a real-world SLO guarantee.
+EAMS 0.20 obtains 1.18 percentage points less modeled carbon reduction than Oracle while producing approximately 58.6% fewer route-change epochs. The Oracle–Static-best gap is only 3.33 percentage points in this scenario. All policies pass the **modeled per-cell p95 constraint**; model-estimated individual request-level exceedances are nonzero (about 0.77%–1.10%). No real-world SLO guarantee follows from these results. See [`results/paper/annual_comparison.csv`](results/paper/annual_comparison.csv) for the curated annual comparison.
 
-## Setup
+## Repository map
 
-Requires a supported Python 3 environment and Git. From the repository root:
+```text
+eams/                  Simulator, policies, mathematical models and metrics
+configs/               Scenario and controller configurations
+scripts/               CarbonCast preparation and research experiments
+tests/                 Simulator regression tests
+data/                  Data instructions and local, untracked inputs
+results/paper/          Curated paper results (raw experimental traces may be local)
+prototype/istio/        Local Kubernetes/Istio integration
+  manifests/            Namespace, workloads, DestinationRule, VirtualService
+  scripts/              Setup, cleanup, adapter, replay, failover, routing tests
+  README.md             Prototype setup and troubleshooting
+requirements.txt        Python dependencies
+```
+
+Some research experiment scripts may still be untracked locally on the integration branch. A file mentioned below should be used only after it is added to the repository; the historical results table is not a promise that every supplementary experiment script is already tracked.
+
+## Quick start: simulator
+
+From the repository root:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
-python3 -m pytest -q
+PYTHONPATH=. python3 -m pytest tests/ -q
 ```
 
-The test count depends on the checked-out commit; confirm the final count with the command above. For a smoke test using **synthetic demo carbon** (never cite as experimental evidence):
+At the verified integration stage, the simulator's **21 tests passed**. Test counts may change across commits. Run a **synthetic demo only** (not a paper-result reproduction):
 
 ```bash
 PYTHONPATH=. python3 -m eams.cli main --config configs/demo.yaml --days 1
 ```
 
-## Reproduce the 2021 annual comparison
+## CarbonCast data and provenance
 
-First prepare the open **CarbonCast** dataset, as documented in [`data/README.md`](data/README.md):
-
-```bash
-PYTHONPATH=. python3 scripts/prepare_carboncast.py --config configs/real_carboncast_constrained.yaml
-```
-
-Check that `data/processed/carbon_hourly.csv` exists before running. The dataset is **not included in this repository**.
-
-Run the original controller (switch penalty = 0.50):
-
-```bash
-PYTHONPATH=. python3 -m eams.cli main --config configs/real_carboncast_constrained.yaml --days 365
-```
-
-**Preserve the generated `results/` output locally** before the next command: the two configs share the same scenario name and may overwrite outputs.
-
-Run the alternate controller (switch penalty = 0.20):
-
-```bash
-PYTHONPATH=. python3 -m eams.cli main --config configs/real_carboncast_constrained_eta020.yaml --days 365
-```
-
-The first config fixes the experimental workload seed, carbon signal, mapping, headroom, cost multiplier, and energy assumptions. The alternate config changes the policy switching penalty. For complete assumptions, inspect both files. The `0.20` configuration was selected using an earlier hold-out experiment; this study is not a claim of global parameter optimality.
-
-## Repository layout
+The annual experiment uses **direct, production-based historical hourly grid carbon intensity** from [UMass-LIDS/CarbonCast](https://github.com/UMass-LIDS/CarbonCast), source revision:
 
 ```text
-eams/           Simulator, optimization and metrics
-configs/        Data/scenario and controller configurations
-scripts/        Data preparation and sensitivity experiments
-tests/          Regression tests
-data/           Download and preprocessing documentation
-results/paper/   Curated reported annual metrics (not raw traces)
+12d6989beb30d2d1a48ea8ef8c0c83745d4dac9d
 ```
 
-Some historical helper scripts remain at the repository root. They are intentionally retained rather than moved without verifying import and invocation paths. The separate Kubernetes/Istio prototype is **not** included here unless separately added.
+The ten mapped grid zones are **PJM, NYISO, ISNE, BPAT, CISO, DE, SE, NL, PL and ES**. Preparation reads the original `*_direct_emissions.csv` for each selected grid, parses timestamps as UTC, retains the first duplicate timestamp if present, and resamples to hourly means. No general gap-interpolation operation occurs in `scripts/prepare_carboncast.py`; the audited processed input has complete coverage across all ten grids in the 8,760 evaluation hours of 2021. The first shifted observation is backfilled to initialize the one-hour observation lag. The missing *2022-01-01 00:00 UTC* boundary timestamp is outside the evaluation window.
 
-## Modeling and validity boundaries
+To prepare the data (the original CSVs are **not** stored in the public repository):
 
-- **Energy:** dynamic busy-core energy per request, set from assumed CPU time and an 8 W-per-busy-core baseline; multiplied by assumed region PUE and location-based average grid intensity. Idle power, embodied emissions, and measured server energy are excluded. Uniform power scaling changes absolute modeled emissions, not necessarily percent savings.
-- **Latency:** geographic RTT approximation plus analytical M/M/c waiting and service-time distributions; the p95 of a mixture of routed traffic is evaluated, not the mean of component p95s. No direct production tail-latency validation.
-- **Safety:** conservative route-eligibility and capacity checks, with explicit infeasibility rather than treating an infeasible fallback as safe. `slo_viol_cell_pct` and `slo_viol_any_epoch_pct` measure modeled p95 misses; `slo_viol_req_pct` measures model-estimated individual request exceedances.
-- **Workload:** synthetic demand (three user areas, three microservices). An independent bursty/geographically-skewed synthetic workload was also tested, but it is not a production trace.
-- **Carbon observations:** the online controller uses lagged/estimated observations rather than true evaluation-time intensity. Oracle is a hindsight comparison, not a deployable policy.
-- **Stability:** stronger switching penalties can lock the controller into higher-carbon allocations after disruptions; see the accompanying paper for missing-signal and regional-failure analyses.
-- **Scope:** fully replicated ingress routing, fixed regional resources, no cross-region service dependency modeling, and historical grid intensities from 2021.
+```bash
+PYTHONPATH=. python3 scripts/prepare_carboncast.py \
+  --config configs/real_carboncast_constrained.yaml
+```
 
-## Metrics
+The preparation script saves `data/processed/carbon_hourly.csv`, a coverage report, and source checksums (`data/raw/CarbonCast/SHA256SUMS.used`). For the previously audited processed file, SHA-256 was:
 
-`carbon_kg`, `carbon_reduction_pct`, `p95_mean_ms`, `p95_max_ms`, `slo_viol_cell_pct`, `slo_viol_any_epoch_pct`, `slo_viol_req_pct`, `churn_pct`, `route_changes`, `stability_pct`, `overload_epochs`, `fallbacks`, `lp_runs`, and `solve_ms_mean` are reported by `eams/simulate.py` and the CLI. Route-change counts are thresholded change events; churn measures a different quantity. Infeasible scenarios should not be presented as zero-violation successes.
+```text
+0a02208a0126ef0b753426e5c843e2093e13028e79b171f3dc661ee6d248d3e1
+```
 
-## Data and citation
+This hash identifies the audited input; a freshly prepared dataset should be compared with it before claiming **byte-for-byte** preprocessing reproduction. Consult [`data/README.md`](data/README.md) for data licensing and alternative data sources. The Electricity Maps preparation path was **not** used for the annual results above.
 
-The primary evaluation uses the open [CarbonCast project](https://github.com/UMass-LIDS/CarbonCast), not Electricity Maps. Alternative Electricity Maps preparation utilities are provided but were **not used** for the quoted annual comparison. See [data documentation](data/README.md) for dataset origin, coverage and license details. Cite both the software and CarbonCast's original publication.
+## Reproduce the annual experiment
 
-Authors: **Gunjal Gupta** and **Nikita Goyal**. Code: MIT License (`LICENSE`). This is an identified public repository; do **not** use its URL for a double-anonymous submission unless the venue permits that disclosure.
+The two EAMS variants share a scenario/output naming convention, so **save outputs from each run before starting the next**; the CLI may overwrite existing results. From the repository root, with the processed carbon input in place:
+
+```bash
+# Baseline annual experiment, switching penalty 0.50
+PYTHONPATH=. python3 -m eams.cli main \
+  --config configs/real_carboncast_constrained.yaml --days 365
+
+# First copy the generated output directory to a separate local archive.
+# Then run the alternate EAMS switching penalty 0.20:
+PYTHONPATH=. python3 -m eams.cli main \
+  --config configs/real_carboncast_constrained_eta020.yaml --days 365
+```
+
+The alternate configuration changes the switching penalty without retuning the annual experiment. These CLI invocations are separate from the independent annual verification procedure, which reruns and compares all seven policies and preserves the variants independently.
+
+**Reproducibility status:** the annual comparisons for all seven policies were rerun locally and passed within rounding tolerance; five-seed, two-held-out-week paired 95% confidence intervals were independently recomputed, agreeing with the previously saved estimates to numerical precision. The validation commands used `verify_eams_reproducibility.py`; **that helper is not assumed to be included in the checked-in repository**. If a copy is available, use:
+
+```bash
+PYTHONPATH=. python3 /path/to/verify_eams_reproducibility.py --stats-only
+PYTHONPATH=. python3 /path/to/verify_eams_reproducibility.py --annual-only
+```
+
+The resulting local verification reports are under `results/repro_verification/`. Do not claim those local files are published unless they have been explicitly committed or packaged.
+
+## Additional experiments
+
+The accompanying research includes controller ablations, held-out multi-seed comparisons, missing-carbon-signal and region-outage recovery tests, headroom/capacity sensitivity, and alternative synthetic workloads. These are **simulator-based** studies, not production measurements. A simple LP baseline slightly exceeds EAMS 0.20 in average held-out carbon reduction (56.21% versus 55.87%), whereas EAMS 0.20 uses fewer route-change epochs on average (36.2 versus 45.6). Five workload seeds, each evaluated over two fixed weeks, are the independent units for paired intervals; the ten seed-week observations are **not** ten independent seeds.
+
+### LP scalability benchmark
+
+Synthetic, fully eligible optimization instances were timed with three repetitions per configuration on a local Mac. These are computational measurements only; they do not test Kubernetes propagation or real networking.
+
+| Candidate routes | Total LP variables (including switching auxiliaries) | Median solver time | Median end-to-end optimization time |
+|---:|---:|---:|---:|
+| 90 | 180 | 1.05 ms | 1.53 ms |
+| 300 | 600 | 4.47 ms | 5.84 ms |
+| 1,000 | 2,000 | 23.02 ms | 25.00 ms |
+| 4,000 | 8,000 | 435.83 ms | 445.56 ms |
+| 5,000 | 10,000 | 361.32 ms | 368.93 ms |
+| 10,000 | 20,000 | 1,966.54 ms | 1,981.48 ms |
+
+All six tested configurations passed feasibility checks. Solve time depends on constraint structure and does not increase strictly monotonically with candidate count. This small three-repeat benchmark does **not** establish asymptotic time complexity or production-scale guarantees. If `scripts/eams_lp_scalability_benchmark.py` is present in your checkout, it can be rerun from the repository root:
+
+```bash
+PYTHONPATH=. python3 scripts/eams_lp_scalability_benchmark.py --repeats 3
+```
+
+## Kubernetes/Istio prototype
+
+The prototype lives in [`prototype/istio/`](prototype/istio/) and uses the **same `eams` Python package** as the simulator. It aggregates demand-weighted choices across the ten modeled regions into three illustrative Istio subsets (`region-a`, `region-b`, `region-c`). This is **not** a ten-region production deployment; aggregate routing does not preserve every user/service-specific destination fraction.
+
+Requirements include Docker Desktop with a running engine, `kubectl`, Python dependencies, and the local `kind`/Istio setup described in the [prototype README](prototype/istio/README.md). The downloaded Istio distribution under `.tools/` is deliberately not committed.
+
+**Safety:** all live commands below must target the disposable `kind-eams-local` cluster. Verify your Kubernetes context before applying changes.
+
+```bash
+cd prototype/istio
+bash scripts/setup.sh
+kubectl --context kind-eams-local -n eams-demo get pods
+kubectl --context kind-eams-local -n eams-demo get virtualservice,destinationrule
+bash scripts/test-routing.sh
+```
+
+For one optimizer epoch, **dry-run first**, then explicitly apply to the local test cluster:
+
+```bash
+cd /path/to/EAMS-Carbon-Routing
+PYTHONPATH=. python3 prototype/istio/scripts/eams_to_istio.py \
+  --epoch 24 --penalty 0.2
+
+# Live routing change in kind-eams-local only
+PYTHONPATH=. python3 prototype/istio/scripts/eams_to_istio.py \
+  --epoch 24 --penalty 0.2 --apply
+```
+
+For a six-epoch live replay (200 requests per epoch), the script verifies applied weights and writes local request/summary CSVs to `prototype/istio/results/routing_replay/`. It restores the original weights in a `finally` block, but abnormal process termination or cluster failures can still require manual inspection.
+
+```bash
+PYTHONPATH=. python3 prototype/istio/scripts/replay_and_measure.py \
+  --start 24 --epochs 6 --penalty 0.2 --requests 200
+
+# Run only after confirming the local cluster
+PYTHONPATH=. python3 prototype/istio/scripts/replay_and_measure.py \
+  --start 24 --epochs 6 --penalty 0.2 --requests 200 --apply
+```
+
+The scripts also provide `live_outage_test.py` and `health_aware_controller.py` for **local test-only** outage and readiness-based routing studies; inspect `--help` and the [prototype README](prototype/istio/README.md) before using their `--apply` modes. The health-aware demo observes Kubernetes deployment readiness and masks unavailable groups. The measured patch-plus-verification duration is **not** an end-to-end Envoy convergence or failure-detection measurement.
+
+To delete the dedicated local kind cluster:
+
+```bash
+cd prototype/istio
+bash scripts/cleanup.sh
+```
+
+## Definitions and limitations
+
+- **Demand:** user-region/service request arrival rates (`requests/s`); the annual workload is synthetic, with service demands and regional capacities specified in the configuration.
+- **Optimization:** per-epoch fractional request allocation with modeled carbon, cost and capacity constraints, switching regularization, lagged carbon observations, scheduled/event-triggered LP solves, and hysteresis. An LP variable count is **not** itself a solver runtime complexity bound.
+- **Latency:** estimated geographic RTT plus analytical M/M/c queueing. The modeled route-mixture tail latency is not a measured production p95.
+- **Energy:** assumed dynamic energy, including an 8 W busy-core reference and region PUE; idle/embodied energy and direct server power measurements are not included.
+- **Cost:** relative assumed CPU-time pricing; not an actual provider invoice.
+- **Oracle:** sees true carbon intensity at the evaluation epoch; not deployable under delayed observations.
+- **Routing changes vs churn:** route-change epochs count epochs with material allocation changes; churn measures the proportion of traffic moved between allocations. These are not interchangeable.
+- **Availability/failures:** the simulator can constrain region capacity and the Istio demonstration can mask unavailable endpoints; it does not implement production autoscaling, full outage detection/convergence guarantees, cross-service transaction placement or session affinity.
+- **Reproducibility:** same-code simulation reruns and paired statistical calculations passed; independent external replication, raw-source byte-level regeneration and real production validation are separate goals.
+
+## Citation, license and anonymous review
+
+Cite this software repository **and** the original [CarbonCast publication](https://github.com/UMass-LIDS/CarbonCast) when using the experiment or dataset. The repository code is MIT-licensed (see [`LICENSE`](LICENSE)); original CarbonCast data are governed by their own license.
+
+**Authors:** Gunjal Gupta and Nikita Goyal. This is an **identified public repository** and should **not** be linked from a double-anonymous conference manuscript unless that venue explicitly permits it. For blind review, create an appropriately anonymized artifact with a separately documented snapshot/commit rather than implying this public URL is anonymous.
