@@ -1,0 +1,8 @@
+policy,carbon_kg_computed,carbon_kg_expected,reduction_pct_computed,reduction_pct_expected,changes_computed,changes_expected,all_checks_pass,carbon_kg,carbon_reduction_pct,route_changes,zero_cell_slo,zero_overloads
+Latency-only,845.6839648075106,845.68,0.0,0.0,4,4,True,True,True,True,True,True
+Carbon-only,405.9074267830633,405.91,52.002468572825144,52.0,4766,4766,True,True,True,True,True,True
+Static-best,430.5580149331887,430.56,49.087598576947165,49.09,0,0,True,True,True,True,True,True
+EAMS-greedy,525.2963161432039,525.3,37.885032943391735,37.89,3240,3240,True,True,True,True,True,True
+EAMS 0.50,430.0322095716654,430.03,49.14977373733854,49.15,16,16,True,True,True,True,True,True
+EAMS 0.20,412.3447517215878,412.34,51.24127110350931,51.24,2038,2038,True,True,True,True,True,True
+Oracle,402.41612489490313,402.42,52.415306232453084,52.42,4918,4918,True,True,True,True,True,True
