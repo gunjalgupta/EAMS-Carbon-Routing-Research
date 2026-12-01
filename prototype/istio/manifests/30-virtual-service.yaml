@@ -1,0 +1,22 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: eams-routing
+  namespace: eams-demo
+spec:
+  hosts:
+    - api-service.eams-demo.svc.cluster.local
+  http:
+    - route:
+        - destination:
+            host: api-service.eams-demo.svc.cluster.local
+            subset: region-a
+          weight: 50
+        - destination:
+            host: api-service.eams-demo.svc.cluster.local
+            subset: region-b
+          weight: 35
+        - destination:
+            host: api-service.eams-demo.svc.cluster.local
+            subset: region-c
+          weight: 15
