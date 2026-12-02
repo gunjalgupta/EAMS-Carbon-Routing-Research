@@ -123,3 +123,19 @@ Published CSVs are in `artifacts/research_runs/carbon_demand_factorial/` and `ar
 Recorded cell D results (kg, reduction %, route-change epochs, LP executions): EAMS 0.20 (412.3448, 51.2413, 2038, 5563); Simple LP 0.20 (409.0114, 51.6354, 2638, 8760); EAMS 0.50 (430.0322, 49.1498, 16, 4848); Simple LP 0.50 (430.4343, 49.1022, 31, 8760). Compare numerical outputs with tolerance, not byte equality across dependency versions.
 
 The older seven-policy historical reproduction and these extended experiments have distinct scopes. The inventory records published CSV hashes, not the Git revision of each execution. Retain the original local run manifests for exact execution provenance; inspect identifying paths and commit identifiers before sharing in blind review.
+
+## Final sensitivity analyses
+
+From the repository root with dependencies and pinned CarbonCast data prepared, use fresh output directories:
+
+```bash
+PYTHONPATH=. python3 scripts/eams_capacity_carbon_regimes.py --workers 4 --output results/reproduce_capacity
+PYTHONPATH=. python3 scripts/eams_latency_stress.py --out results/reproduce_rtt
+python3 scripts/eams_switching_break_even.py --out results/reproduce_switching
+python3 scripts/draw_capacity_heatmap.py --input artifacts/research_runs/capacity_carbon_regimes/adaptive_gaps.csv --output results/reproduce_figures/capacity_regimes
+python3 scripts/draw_recovery_trajectory.py --output results/reproduce_figures/recovery.pdf
+python3 scripts/draw_architecture.py
+PYTHONPATH=. python3 scripts/verify_eams_reproducibility.py --stats-only --multiseed artifacts/research_runs/multiseed/all_runs.csv --output results/reproduce_stats
+```
+
+Capacity sweep: full 2021, seed 7, variable demand, Oregon and Stockholm cores scaled by 0.5/1/2/4, regional carbon deviations scaled nominally by 0/0.5/1/1.5/2; negative intensities clipped and means renormalized. All 100 hourly policy traces and 20 regional input summaries are retained. Eligibility and hindsight Static-best are recomputed per scenario. Realized variability differs from nominal after clipping. RTT stress evaluates unchanged nominal routing under uniform additive 0/5/10/20 ms RTT errors over January 1–7, 2021; these are analytical latency results. Switching-overhead thresholds use a hypothetical constant emissions charge per epoch with churn exceeding 1%, not measured actuation energy. Full-precision analysis outputs are separate from the manuscript figure made using rounded values. The final_figures directory preserves the manuscript figure files, including the labeled recovery PNG; the recovery script regenerates the underlying plot, not necessarily identical typography. Check numerical values with tolerances across dependency versions. The inventory checks file integrity, not independent execution. For anonymous snapshots without Git history, use the summary/statistics checks above; strict historical replay requires the original revision in a separate checkout.

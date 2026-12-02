@@ -1,0 +1,45 @@
+{
+  "config": "real_carboncast_constrained.yaml",
+  "config_sha256": "59e3810cf393f54e67ca701a701ef7682b1a70cd162af6e7eb82b271660823bf",
+  "script_sha256": "c2ca5c70e38161b963dd7f71a5e3b402d8af523fcf30e43d81e53e0af1c00f24",
+  "source_hashes": {
+    "latency.py": "09705845689bb0d6730b3954a05ceba94296fda5f4a7f14ccb06d3a706a9de80",
+    "simulate.py": "5f08f0150baefb2ac82979a225343b6b6f93bc4511cf4787e95075dee139fb13",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "carbon.py": "b7694dd7bed63cb8ae37640fdd18e91023cc31439342f6d1ef93589eff9871ce",
+    "workload.py": "31207bee3eb996fad1ccbb9af516383aacf8b7a7569e16b46368d9a8929cea94",
+    "plots.py": "44966a266fdadf73d84b9e2fd4c08329d283877b3909e1ed42370a802778aac8",
+    "cli.py": "2cbe5de5ef5c4b1227ee20c2d60d747b3b3117e68ef53763c40663c37ad53fd0",
+    "scenario.py": "85e579e2fb9fccb5617f587c668cdf80867dd19bb49c1e16fd5ba58caf24768f",
+    "policies.py": "6354d7f8457dc7dea74996b549ff48d184132b7fadfa5df20ac68077174068d0"
+  },
+  "carbon_sha256": "0a02208a0126ef0b753426e5c843e2093e13028e79b171f3dc661ee6d248d3e1",
+  "carbon_source": "processed_csv",
+  "start": "2021-01-01T00:00:00Z",
+  "days": 365,
+  "epochs": 8760,
+  "capacity": [
+    0.5,
+    1,
+    2,
+    4
+  ],
+  "variability": [
+    0,
+    0.5,
+    1,
+    1.5,
+    2
+  ],
+  "targets": [
+    "oregon",
+    "stockholm"
+  ],
+  "fixed_demand": false,
+  "seed": 7,
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "scipy": "1.13.1",
+  "design": "Scale only named regional cores; recompute eligibility and fixed optimum per cell. Scale regional deviations, clip negatives and renormalize means; lag transformed true series with original boundary convention. Variable-demand contrasts are conditional, not a carbon-only causal decomposition."
+}

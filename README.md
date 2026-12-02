@@ -204,3 +204,7 @@ The integrated code includes the core simulator, five supplementary experiment s
 ## Extended annual evaluation
 
 The full-year carbon–demand controls and Simple LP comparison are documented in [REPRODUCIBILITY.md](REPRODUCIBILITY.md#full-year-carbondemand-factorial-and-simple-lp-comparison). Their hourly traces, summary CSVs and factorial contrasts are included under `artifacts/research_runs/`. In the evaluated scenario, demand-only variation yields a larger adaptive advantage than carbon-only variation. EAMS 0.20 trades 0.394 percentage points of annual modeled carbon reduction for 600 fewer route-change epochs and 3,197 fewer LP executions relative to Simple LP 0.20. These are model-based results, not measured operational energy savings.
+
+## Final sensitivity analyses
+
+See REPRODUCIBILITY.md for the capacity/variability sweep, RTT stress test, switching-overhead analysis and figure generation. Results are modeled, not production measurements.
