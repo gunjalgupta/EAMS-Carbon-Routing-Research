@@ -106,3 +106,20 @@ The report from `scripts/verify_eams_reproducibility.py` may contain local machi
 ## Research limitations and blind review
 
 The project uses historical carbon observations but synthetic workload demand, assumed CPU energy/PUE and pricing, and modeled geographic RTT plus queueing. It does not validate real datacenter power, inter-region dependency placement, physical failover convergence, or production p95. The Oracle sees evaluation-time carbon and is not deployable. This repository is publicly author-identifiable; do not link it in a double-anonymous submission unless venue policy permits the disclosure. The historical frozen commit and integrated prototype commit identify different software scopes.
+
+## Full-year carbon–demand factorial and Simple LP comparison
+
+From the repository root, install the declared dependencies and prepare the pinned CarbonCast input as described above. The following commands use the original constrained configuration, 365 days from 2021-01-01 UTC, and hourly epochs. Choose fresh output directories; existing `all_runs.csv` files cause the scripts to refuse overwrite.
+
+```bash
+PYTHONPATH=. python3 scripts/eams_carbon_demand_factorial.py --output results/reproduce_factorial
+PYTHONPATH=. python3 scripts/eams_annual_simple_lp.py --output results/reproduce_simple_lp
+```
+
+The first command runs 16 policy/scenario combinations; the second runs 28 and includes the first experiment's policy set. For the seven-policy annual comparison alone, use `--annual-only` with a different fresh output directory. The four cells are A (both fixed), B (varying demand only), C (varying carbon only), and D (both varying). Fixed demand preserves each user–service pair's annual request volume; fixed carbon uses each region's annual mean for both true and observed intensity. Static-best is refitted per cell with hindsight. These are descriptive controlled contrasts for one synthetic workload realization, not universal causal estimates. Oracle is an instantaneous perfect-carbon-information comparator, not an intertemporal optimum.
+
+Published CSVs are in `artifacts/research_runs/carbon_demand_factorial/` and `artifacts/research_runs/annual_simple_lp/`. Each directory includes all_runs, adaptive gaps, factorial contrasts, and hourly traces; the latter also contains annual_comparison.csv. The scripts abort before producing contrasts if any run fails or recorded modeled cell-level SLO violations, overload, budget relaxation, or fallback events are detected. This is internal model consistency, not production safety validation.
+
+Recorded cell D results (kg, reduction %, route-change epochs, LP executions): EAMS 0.20 (412.3448, 51.2413, 2038, 5563); Simple LP 0.20 (409.0114, 51.6354, 2638, 8760); EAMS 0.50 (430.0322, 49.1498, 16, 4848); Simple LP 0.50 (430.4343, 49.1022, 31, 8760). Compare numerical outputs with tolerance, not byte equality across dependency versions.
+
+The older seven-policy historical reproduction and these extended experiments have distinct scopes. The inventory records published CSV hashes, not the Git revision of each execution. Retain the original local run manifests for exact execution provenance; inspect identifying paths and commit identifiers before sharing in blind review.

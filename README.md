@@ -200,3 +200,7 @@ Cite this software repository **and** the original [CarbonCast publication](http
 ## Research artifact completeness
 
 The integrated code includes the core simulator, five supplementary experiment scripts and the `prototype/istio/` proof of concept. The detailed [reproduction guide](REPRODUCIBILITY.md) records the frozen annual commit, CarbonCast source revision, input checksum, seven-policy annual verification, five-seed paired analysis and LP scalability measurements. Supporting **curated run files actually present in this checkout** are inventoried in [`artifacts/research_runs/`](artifacts/research_runs/) after running the artifact collector. Missing data should not be interpreted as published or independently reproduced; upstream CarbonCast CSVs and large annual traces are not redistributed here.
+
+## Extended annual evaluation
+
+The full-year carbon–demand controls and Simple LP comparison are documented in [REPRODUCIBILITY.md](REPRODUCIBILITY.md#full-year-carbondemand-factorial-and-simple-lp-comparison). Their hourly traces, summary CSVs and factorial contrasts are included under `artifacts/research_runs/`. In the evaluated scenario, demand-only variation yields a larger adaptive advantage than carbon-only variation. EAMS 0.20 trades 0.394 percentage points of annual modeled carbon reduction for 600 fewer route-change epochs and 3,197 fewer LP executions relative to Simple LP 0.20. These are model-based results, not measured operational energy savings.

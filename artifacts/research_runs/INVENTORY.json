@@ -1,5 +1,5 @@
 {
-  "description": "Only copied from verified existing local result files; no fabricated or smoke-test data",
+  "description": "Checksummed existing research CSVs; includes original artifact collection and two full-year factorial experiments. Checksums verify file integrity, not independent regeneration.",
   "frozen_annual_git_commit": "2939f89dec3a0ddab3bb956b442e840029d98454",
   "files": [
     {
@@ -79,6 +79,312 @@
       "sha256": "2053e3a260983d047e8f0de110744a3bfe8299e07d0574e031aa6ac9b03edf3a",
       "bytes": 2688,
       "source_relative_path": "results/repro_verification/annual_reproduced.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/A_EAMS_0.20_trace.csv",
+      "sha256": "1d189563b0e2df5dac190f49134c6b730f0500b033274ee41e03734d8352853e",
+      "bytes": 2505194,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/A_EAMS_0.20_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/A_Latency-only_trace.csv",
+      "sha256": "037ec1d32b7165e5f8fbce69e8f366415973877d00480fb4cf1b702378cfe770",
+      "bytes": 2321677,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/A_Latency-only_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/A_Oracle_trace.csv",
+      "sha256": "23530fb019ffa326e275eb1524ecc8503f494f25d584433438a27993fc1e31b8",
+      "bytes": 2568779,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/A_Oracle_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/A_Static-best_trace.csv",
+      "sha256": "17633fce641ded1ef0de6bc1f841489c677363b3fa082945191f8704de0167bc",
+      "bytes": 2453077,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/A_Static-best_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/B_EAMS_0.20_trace.csv",
+      "sha256": "7ef20c891c7d403d9803bea8e1ddc9af074973faddce10178ed4b28c2d339e54",
+      "bytes": 2672120,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/B_EAMS_0.20_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/B_Latency-only_trace.csv",
+      "sha256": "352b0191bff541edef1ce2f0a3ceaa9bc08ee0350fb969a114489c671b78639f",
+      "bytes": 2308744,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/B_Latency-only_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/B_Oracle_trace.csv",
+      "sha256": "3b54c98e0d3fbb31b15669bf71695bf3dc92c71c4d01697cb0b14d0057c93bef",
+      "bytes": 2744140,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/B_Oracle_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/B_Static-best_trace.csv",
+      "sha256": "f5e563d58d90a85a9f7b9e1c6df99261fc10ff33947c2a1cd90998adb1849ac2",
+      "bytes": 2598938,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/B_Static-best_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/C_EAMS_0.20_trace.csv",
+      "sha256": "1d76bb137fc3e58e781ccc7fa45cb97af86bbd63eef5fe1585257bba7815b1a0",
+      "bytes": 2520177,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/C_EAMS_0.20_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/C_Latency-only_trace.csv",
+      "sha256": "975a1f33d5f62b804fea8a2d8716a3271d3f2bdc2fa28b78ab480287bed71ea0",
+      "bytes": 2323178,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/C_Latency-only_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/C_Oracle_trace.csv",
+      "sha256": "647b3dfd34580e2232fd1fed5b82140bf55e96c84123c31af358ac22ba17c959",
+      "bytes": 2577146,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/C_Oracle_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/C_Static-best_trace.csv",
+      "sha256": "b3927176b8c1ebcc8f36e1d7991da4f9793b2e468a7abe80d2dcbfe6a184906b",
+      "bytes": 2454891,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/C_Static-best_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/D_EAMS_0.20_trace.csv",
+      "sha256": "096c683b40d6c6fc6af6fed9264d0828fb458c35d36c733469e30691c491772f",
+      "bytes": 2691849,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/D_EAMS_0.20_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/D_Latency-only_trace.csv",
+      "sha256": "9313d2a15de32bba3e8e7eb1a191c8a0d1eb67b5b57d807d5387f75adb5fee80",
+      "bytes": 2308804,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/D_Latency-only_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/D_Oracle_trace.csv",
+      "sha256": "95d3169503f54c20f998b0594c81aaf5cc33edb67bbaa7a06fc81fcdbda02708",
+      "bytes": 2739083,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/D_Oracle_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/D_Static-best_trace.csv",
+      "sha256": "713e0d594c10564bba1408018e3b9427ea34cfc7a4748d09726d8fd527506954",
+      "bytes": 2597765,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/D_Static-best_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/adaptive_gaps.csv",
+      "sha256": "f98e0b778e70023722249a93e0a87c6476c5a265c93252775d8d8df99fca0368",
+      "bytes": 687,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/adaptive_gaps.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/all_runs.csv",
+      "sha256": "c4caabcbb87baf38db533c877f785032a90bd10c598034fe8b9b5e6317cda0ae",
+      "bytes": 4197,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/all_runs.csv"
+    },
+    {
+      "path": "artifacts/research_runs/carbon_demand_factorial/factorial_effects.csv",
+      "sha256": "1a4516a6707325f65910481c7f8892f41252f0ecdfd5bc5f895d5a0f64a0f7f9",
+      "bytes": 515,
+      "source_relative_path": "results/reviewer_carbon_demand_factorial/factorial_effects.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/A_EAMS_0.20_trace.csv",
+      "sha256": "92492ea33f77ea83c37ff4f4fb31c6f0ad554a629a96436ebe599fb3d35c2c52",
+      "bytes": 2505326,
+      "source_relative_path": "results/reviewer_annual_simple_lp/A_EAMS_0.20_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/A_EAMS_0.50_trace.csv",
+      "sha256": "720226b4c4dc0efa318c455803d765192696c27b949fb49b559f4d3d0d5971a2",
+      "bytes": 2504974,
+      "source_relative_path": "results/reviewer_annual_simple_lp/A_EAMS_0.50_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/A_Latency-only_trace.csv",
+      "sha256": "037ec1d32b7165e5f8fbce69e8f366415973877d00480fb4cf1b702378cfe770",
+      "bytes": 2321677,
+      "source_relative_path": "results/reviewer_annual_simple_lp/A_Latency-only_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/A_Oracle_trace.csv",
+      "sha256": "758b4c3ba3efe9c178f8e704a9af66e8d8518568854e48902e899814ac18bf0c",
+      "bytes": 2565858,
+      "source_relative_path": "results/reviewer_annual_simple_lp/A_Oracle_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/A_Simple_LP_0.20_trace.csv",
+      "sha256": "c6894e9c628c6c79bb61a0f10697216e06f951bedf60c8138bef58b29da45efc",
+      "bytes": 2565670,
+      "source_relative_path": "results/reviewer_annual_simple_lp/A_Simple_LP_0.20_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/A_Simple_LP_0.50_trace.csv",
+      "sha256": "06b3ad907ef10ccbe45eb64f624deeb7c62a7ad01bc905521997cee7558e3a71",
+      "bytes": 2565733,
+      "source_relative_path": "results/reviewer_annual_simple_lp/A_Simple_LP_0.50_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/A_Static-best_trace.csv",
+      "sha256": "17633fce641ded1ef0de6bc1f841489c677363b3fa082945191f8704de0167bc",
+      "bytes": 2453077,
+      "source_relative_path": "results/reviewer_annual_simple_lp/A_Static-best_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/B_EAMS_0.20_trace.csv",
+      "sha256": "717469dc2caa1e4643e04adba2b9c639b7b492cfd35555f87cf0e3490236068a",
+      "bytes": 2672059,
+      "source_relative_path": "results/reviewer_annual_simple_lp/B_EAMS_0.20_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/B_EAMS_0.50_trace.csv",
+      "sha256": "cc61a398d20bf8a5bf96d03e443b3766356ba5e8f829e6a43778babe63109a24",
+      "bytes": 2651854,
+      "source_relative_path": "results/reviewer_annual_simple_lp/B_EAMS_0.50_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/B_Latency-only_trace.csv",
+      "sha256": "352b0191bff541edef1ce2f0a3ceaa9bc08ee0350fb969a114489c671b78639f",
+      "bytes": 2308744,
+      "source_relative_path": "results/reviewer_annual_simple_lp/B_Latency-only_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/B_Oracle_trace.csv",
+      "sha256": "54114ac447a4f4dba8bd6d9b88cbf3eefa6a3e579866f3a93451b20ae6cf1f17",
+      "bytes": 2744595,
+      "source_relative_path": "results/reviewer_annual_simple_lp/B_Oracle_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/B_Simple_LP_0.20_trace.csv",
+      "sha256": "f14438d655d812feca2db75348ec2192c1a4f73d768ef228a962184a02b030ff",
+      "bytes": 2737732,
+      "source_relative_path": "results/reviewer_annual_simple_lp/B_Simple_LP_0.20_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/B_Simple_LP_0.50_trace.csv",
+      "sha256": "20ead1301419598eba32311bbd39e93fae08dfae7e953370e1864e246b0c70e1",
+      "bytes": 2714446,
+      "source_relative_path": "results/reviewer_annual_simple_lp/B_Simple_LP_0.50_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/B_Static-best_trace.csv",
+      "sha256": "f5e563d58d90a85a9f7b9e1c6df99261fc10ff33947c2a1cd90998adb1849ac2",
+      "bytes": 2598938,
+      "source_relative_path": "results/reviewer_annual_simple_lp/B_Static-best_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/C_EAMS_0.20_trace.csv",
+      "sha256": "2bfe78e763356908c3740c55d5d048ddf5cf224c6b023e4a0f84a029b4c7d9f5",
+      "bytes": 2520973,
+      "source_relative_path": "results/reviewer_annual_simple_lp/C_EAMS_0.20_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/C_EAMS_0.50_trace.csv",
+      "sha256": "1fe66b5ed03d5aac161a57d2d733106a426d10137667b90b2b2745b3898526ed",
+      "bytes": 2513431,
+      "source_relative_path": "results/reviewer_annual_simple_lp/C_EAMS_0.50_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/C_Latency-only_trace.csv",
+      "sha256": "975a1f33d5f62b804fea8a2d8716a3271d3f2bdc2fa28b78ab480287bed71ea0",
+      "bytes": 2323178,
+      "source_relative_path": "results/reviewer_annual_simple_lp/C_Latency-only_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/C_Oracle_trace.csv",
+      "sha256": "d7c2d768498017576c457b0372f91c698dad34e18edfd01282f0caa90a2f635d",
+      "bytes": 2580836,
+      "source_relative_path": "results/reviewer_annual_simple_lp/C_Oracle_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/C_Simple_LP_0.20_trace.csv",
+      "sha256": "ef9a3559d4d2bf215d452e60b78c5a8286eb339f5d44b6160b06287dc09f5d90",
+      "bytes": 2597976,
+      "source_relative_path": "results/reviewer_annual_simple_lp/C_Simple_LP_0.20_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/C_Simple_LP_0.50_trace.csv",
+      "sha256": "b699171171baef9ca3395521cbdd43c3fbaad1cdbd333a5464c38a88d4086078",
+      "bytes": 2591998,
+      "source_relative_path": "results/reviewer_annual_simple_lp/C_Simple_LP_0.50_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/C_Static-best_trace.csv",
+      "sha256": "b3927176b8c1ebcc8f36e1d7991da4f9793b2e468a7abe80d2dcbfe6a184906b",
+      "bytes": 2454891,
+      "source_relative_path": "results/reviewer_annual_simple_lp/C_Static-best_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/D_EAMS_0.20_trace.csv",
+      "sha256": "ec96cafc7b01285a50f3506a658cf4faf89780fc6c1f9d1cb0b5e65527527f81",
+      "bytes": 2692135,
+      "source_relative_path": "results/reviewer_annual_simple_lp/D_EAMS_0.20_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/D_EAMS_0.50_trace.csv",
+      "sha256": "a09afb3ec2a7b895b3a0c3271c69ddda3d20db127ee672ca58227abf9349d9b3",
+      "bytes": 2657910,
+      "source_relative_path": "results/reviewer_annual_simple_lp/D_EAMS_0.50_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/D_Latency-only_trace.csv",
+      "sha256": "9313d2a15de32bba3e8e7eb1a191c8a0d1eb67b5b57d807d5387f75adb5fee80",
+      "bytes": 2308804,
+      "source_relative_path": "results/reviewer_annual_simple_lp/D_Latency-only_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/D_Oracle_trace.csv",
+      "sha256": "2a5f3bfb153a9b291a7114964097f06bef13f3121b6eaa0ddf18197dd9d7da01",
+      "bytes": 2739926,
+      "source_relative_path": "results/reviewer_annual_simple_lp/D_Oracle_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/D_Simple_LP_0.20_trace.csv",
+      "sha256": "cc00e7c3f663df3c0592962fad2ee994d74d22790afc25a8f4df24fac1b02a7c",
+      "bytes": 2748759,
+      "source_relative_path": "results/reviewer_annual_simple_lp/D_Simple_LP_0.20_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/D_Simple_LP_0.50_trace.csv",
+      "sha256": "82ed72151540e0fd6cf5ff06d9532a93e10aa276b8631e19d7bfd47114a81cbb",
+      "bytes": 2718681,
+      "source_relative_path": "results/reviewer_annual_simple_lp/D_Simple_LP_0.50_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/D_Static-best_trace.csv",
+      "sha256": "713e0d594c10564bba1408018e3b9427ea34cfc7a4748d09726d8fd527506954",
+      "bytes": 2597765,
+      "source_relative_path": "results/reviewer_annual_simple_lp/D_Static-best_trace.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/adaptive_gaps.csv",
+      "sha256": "beb5a2464a4373ace3800b9e11f3a3b0ab884cadb88de8244cdcde1321cdef58",
+      "bytes": 1624,
+      "source_relative_path": "results/reviewer_annual_simple_lp/adaptive_gaps.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/all_runs.csv",
+      "sha256": "62c91cda372ee5d209dad4f669a5defc09be7bfa4beed653909e1130d6da1290",
+      "bytes": 7402,
+      "source_relative_path": "results/reviewer_annual_simple_lp/all_runs.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/annual_comparison.csv",
+      "sha256": "a2bf285d83062487afedb79f1637d440c47a49ca4125611098b1c54ba8142ae6",
+      "bytes": 2286,
+      "source_relative_path": "results/reviewer_annual_simple_lp/annual_comparison.csv"
+    },
+    {
+      "path": "artifacts/research_runs/annual_simple_lp/factorial_effects.csv",
+      "sha256": "3ad0cdeabaa7ba66781209148b69f1ebb3b3c95af6ee052363f0973f37f92a83",
+      "bytes": 1088,
+      "source_relative_path": "results/reviewer_annual_simple_lp/factorial_effects.csv"
     }
   ],
   "missing_source_paths": []
