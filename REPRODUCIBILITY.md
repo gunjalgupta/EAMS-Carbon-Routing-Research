@@ -139,3 +139,34 @@ PYTHONPATH=. python3 scripts/verify_eams_reproducibility.py --stats-only --multi
 ```
 
 Capacity sweep: full 2021, seed 7, variable demand, Oregon and Stockholm cores scaled by 0.5/1/2/4, regional carbon deviations scaled nominally by 0/0.5/1/1.5/2; negative intensities clipped and means renormalized. All 100 hourly policy traces and 20 regional input summaries are retained. Eligibility and hindsight Static-best are recomputed per scenario. Realized variability differs from nominal after clipping. RTT stress evaluates unchanged nominal routing under uniform additive 0/5/10/20 ms RTT errors over January 1–7, 2021; these are analytical latency results. Switching-overhead thresholds use a hypothetical constant emissions charge per epoch with churn exceeding 1%, not measured actuation energy. Full-precision analysis outputs are separate from the manuscript figure made using rounded values. The final_figures directory preserves the manuscript figure files, including the labeled recovery PNG; the recovery script regenerates the underlying plot, not necessarily identical typography. Check numerical values with tolerances across dependency versions. The inventory checks file integrity, not independent execution. For anonymous snapshots without Git history, use the summary/statistics checks above; strict historical replay requires the original revision in a separate checkout.
+
+## Extended routing controls and robustness evaluation
+
+The following additional studies extend the frozen annual
+evaluation. Archived outputs are available under
+`artifacts/research_runs/`.
+
+| Experiment | Script | Artifact directory |
+|---|---|---|
+| Demand and carbon controls | `scripts/eams_demand_carbon_controls.py` | `reviewer_demand_carbon_controls/` |
+| Multi-seed evaluation | `scripts/eams_r3_multiseed.py` | `reviewer_r3_multiseed/` |
+| Recovery and trigger mechanisms | `scripts/eams_r4_r6_mechanisms.py` | `reviewer_r4_r6/` |
+| Normalization sensitivity | `scripts/eams_r5_normalization.py` | `reviewer_r5_normalization/` |
+| Capacity, bursty demand and equivalence | `scripts/eams_reviewer_r32_r34.py` | `reviewer_r32_r34/` |
+
+Inspect the archived manifests and each script's `--help`
+before reproduction. Use the pinned CarbonCast input and
+fresh output directories.
+
+The multi-seed evaluation uses seeds 7, 11, 19, 33 and 47.
+These seeds vary synthetic demand realizations; they do
+not establish generalization across carbon years or
+geographic subsets.
+
+The capacity and bursty workload experiments characterize
+sensitivity within the evaluated model assumptions.
+Oracle-gap capture is scenario-dependent.
+
+File checksums establish artifact integrity, not
+independent scientific reproduction. Smoke-test outputs
+must not be substituted for publication results.

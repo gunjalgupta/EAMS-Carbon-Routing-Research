@@ -1,6 +1,6 @@
-# EAMS — Safe and Stable Carbon-Aware Routing for Interactive Microservices
+# Demand Following vs. Carbon Following: Characterizing Adaptive Routing in Interactive Microservices
 
-**Research implementation** for *Safe and Stable Carbon-Aware Routing for Interactive Microservices: When Does Time Actually Matter?*
+**Research implementation** for *Demand Following vs. Carbon Following: Characterizing Adaptive Routing in Interactive Microservices*
 
 EAMS investigates whether hourly carbon-aware request routing can reduce **modeled operational emissions** while respecting analytical latency and capacity constraints and limiting disruptive routing changes. The repository contains (1) a research simulator and optimization policies and (2) a local Kubernetes/Istio proof of concept that translates computed route fractions into weighted HTTP traffic routing.
 
@@ -199,7 +199,7 @@ Cite this software repository **and** the original [CarbonCast publication](http
 
 ## Research artifact completeness
 
-The integrated code includes the core simulator, five supplementary experiment scripts and the `prototype/istio/` proof of concept. The detailed [reproduction guide](REPRODUCIBILITY.md) records the frozen annual commit, CarbonCast source revision, input checksum, seven-policy annual verification, five-seed paired analysis and LP scalability measurements. Supporting **curated run files actually present in this checkout** are inventoried in [`artifacts/research_runs/`](artifacts/research_runs/) after running the artifact collector. Missing data should not be interpreted as published or independently reproduced; upstream CarbonCast CSVs and large annual traces are not redistributed here.
+The integrated code includes the core simulator, five supplementary experiment scripts and the `prototype/istio/` proof of concept. The detailed [reproduction guide](REPRODUCIBILITY.md) records the frozen annual commit, CarbonCast source revision, input checksum, seven-policy annual verification, five-seed paired analysis and LP scalability measurements. Supporting **curated run files actually present in this checkout** are inventoried in [`artifacts/research_runs/`](artifacts/research_runs/) after running the artifact collector. Missing data should not be interpreted as published or independently reproduced; Upstream CarbonCast datasets are not redistributed here; selected generated annual traces are included.
 
 ## Extended annual evaluation
 
@@ -208,3 +208,28 @@ The full-year carbon–demand controls and Simple LP comparison are documented i
 ## Final sensitivity analyses
 
 See REPRODUCIBILITY.md for the capacity/variability sweep, RTT stress test, switching-overhead analysis and figure generation. Results are modeled, not production measurements.
+
+## Extended demand and carbon routing evaluation
+
+The extended evaluation investigates how much of the
+adaptive routing advantage is attributable to demand
+variation, historical carbon information and temporally
+varying carbon signals.
+
+Additional experiments include:
+
+- Historical-mean and lagged-carbon routing controls.
+- Five-seed robustness evaluation.
+- Controller recovery and trigger ablations.
+- Objective normalization sensitivity.
+- Capacity-dependent capture of adaptive routing gains.
+- Full-year bursty workload evaluation.
+- Routing-allocation equivalence analysis.
+
+The corresponding scripts and experimental outputs are
+included in this repository. All 439 inventoried research
+files have SHA-256 checksums.
+
+See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for details.
+Results represent modeled emissions and latency, not
+measured production energy savings.

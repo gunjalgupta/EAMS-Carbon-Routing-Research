@@ -1,0 +1,319 @@
+{
+  "seed": 33,
+  "start": "2021-01-01 00:00:00+00:00",
+  "end": "2021-12-31 23:00:00+00:00",
+  "epochs": 8760,
+  "config": "real_carboncast_constrained.yaml",
+  "config_sha256": "59e3810cf393f54e67ca701a701ef7682b1a70cd162af6e7eb82b271660823bf",
+  "script_sha256": "6d6cf8415a4ad176a6c22ccc890d6f8ce57a043640413126d324e8dfb9c16ed1",
+  "source_hashes": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "carbon.py": "b7694dd7bed63cb8ae37640fdd18e91023cc31439342f6d1ef93589eff9871ce",
+    "cli.py": "2cbe5de5ef5c4b1227ee20c2d60d747b3b3117e68ef53763c40663c37ad53fd0",
+    "latency.py": "09705845689bb0d6730b3954a05ceba94296fda5f4a7f14ccb06d3a706a9de80",
+    "plots.py": "44966a266fdadf73d84b9e2fd4c08329d283877b3909e1ed42370a802778aac8",
+    "policies.py": "6354d7f8457dc7dea74996b549ff48d184132b7fadfa5df20ac68077174068d0",
+    "scenario.py": "85e579e2fb9fccb5617f587c668cdf80867dd19bb49c1e16fd5ba58caf24768f",
+    "simulate.py": "5f08f0150baefb2ac82979a225343b6b6f93bc4511cf4787e95075dee139fb13",
+    "workload.py": "31207bee3eb996fad1ccbb9af516383aacf8b7a7569e16b46368d9a8929cea94"
+  },
+  "carbon_sha256": "0a02208a0126ef0b753426e5c843e2093e13028e79b171f3dc661ee6d248d3e1",
+  "carbon_source": "processed_csv",
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "scipy": "1.13.1",
+  "policies": [
+    {
+      "name": "Latency-only",
+      "kind": "latency_only",
+      "estimator": "ema",
+      "half_life_h": 3.0,
+      "hysteresis_rel": 0.02,
+      "switch_penalty": 0.5,
+      "cost_budget_mult": 1.15,
+      "lp_every": 4,
+      "lp_trigger_rel": 0.1,
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "latency_weight": 0.0,
+      "extra": {
+        "audit_budget_mult": 1.15,
+        "fixed_carbon": [
+          310.04578652968,
+          191.23741780822002,
+          238.0880719178082,
+          39.15045205479436,
+          193.0160639269401,
+          281.54257191780886,
+          44.260646118721525,
+          407.3485901826488,
+          611.2948116438334,
+          114.96285730593637
+        ]
+      }
+    },
+    {
+      "name": "Static-best",
+      "kind": "static_best",
+      "estimator": "ema",
+      "half_life_h": 3.0,
+      "hysteresis_rel": 0.02,
+      "switch_penalty": 0.5,
+      "cost_budget_mult": 1.15,
+      "lp_every": 4,
+      "lp_trigger_rel": 0.1,
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "latency_weight": 0.0,
+      "extra": {
+        "audit_budget_mult": 1.15,
+        "fixed_carbon": [
+          310.04578652968,
+          191.23741780822002,
+          238.0880719178082,
+          39.15045205479436,
+          193.0160639269401,
+          281.54257191780886,
+          44.260646118721525,
+          407.3485901826488,
+          611.2948116438334,
+          114.96285730593637
+        ]
+      }
+    },
+    {
+      "name": "Fixed-priority spillover (guarded)",
+      "kind": "fixed_priority",
+      "estimator": "last",
+      "half_life_h": 3,
+      "hysteresis_rel": 0.0,
+      "switch_penalty": 0.0,
+      "cost_budget_mult": 1.15,
+      "lp_every": 2,
+      "lp_trigger_rel": 0.1,
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "latency_weight": 0.0,
+      "extra": {
+        "audit_budget_mult": 1.15,
+        "fixed_carbon": [
+          310.04578652968,
+          191.23741780822002,
+          238.0880719178082,
+          39.15045205479436,
+          193.0160639269401,
+          281.54257191780886,
+          44.260646118721525,
+          407.3485901826488,
+          611.2948116438334,
+          114.96285730593637
+        ]
+      }
+    },
+    {
+      "name": "Mean-carbon LP",
+      "kind": "mean_lp",
+      "estimator": "last",
+      "half_life_h": 3,
+      "hysteresis_rel": 0.0,
+      "switch_penalty": 0.0,
+      "cost_budget_mult": 1.15,
+      "lp_every": 2,
+      "lp_trigger_rel": 0.1,
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "latency_weight": 0.0,
+      "extra": {
+        "audit_budget_mult": 1.15,
+        "fixed_carbon": [
+          310.04578652968,
+          191.23741780822002,
+          238.0880719178082,
+          39.15045205479436,
+          193.0160639269401,
+          281.54257191780886,
+          44.260646118721525,
+          407.3485901826488,
+          611.2948116438334,
+          114.96285730593637
+        ]
+      }
+    },
+    {
+      "name": "Historical-mean LP",
+      "kind": "mean_lp",
+      "estimator": "last",
+      "half_life_h": 3,
+      "hysteresis_rel": 0.0,
+      "switch_penalty": 0.0,
+      "cost_budget_mult": 1.15,
+      "lp_every": 2,
+      "lp_trigger_rel": 0.1,
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "latency_weight": 0.0,
+      "extra": {
+        "audit_budget_mult": 1.15,
+        "fixed_carbon": [
+          295.985920992714,
+          167.73670195810567,
+          231.95364981785065,
+          30.64033242258652,
+          200.61545195810567,
+          241.5450091074681,
+          39.79391734972677,
+          383.2386304644809,
+          608.5319626593807,
+          118.79495901639345
+        ]
+      }
+    },
+    {
+      "name": "Lagged-carbon LP",
+      "kind": "lag_lp",
+      "estimator": "last",
+      "half_life_h": 3,
+      "hysteresis_rel": 0.0,
+      "switch_penalty": 0.0,
+      "cost_budget_mult": 1.15,
+      "lp_every": 2,
+      "lp_trigger_rel": 0.1,
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "latency_weight": 0.0,
+      "extra": {
+        "audit_budget_mult": 1.15,
+        "fixed_carbon": [
+          310.04578652968,
+          191.23741780822002,
+          238.0880719178082,
+          39.15045205479436,
+          193.0160639269401,
+          281.54257191780886,
+          44.260646118721525,
+          407.3485901826488,
+          611.2948116438334,
+          114.96285730593637
+        ]
+      }
+    },
+    {
+      "name": "Oracle",
+      "kind": "oracle",
+      "estimator": "ema",
+      "half_life_h": 3,
+      "hysteresis_rel": 0.02,
+      "switch_penalty": 0.0,
+      "cost_budget_mult": 1.15,
+      "lp_every": 2,
+      "lp_trigger_rel": 0.1,
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "latency_weight": 0.0,
+      "extra": {
+        "audit_budget_mult": 1.15,
+        "fixed_carbon": [
+          310.04578652968,
+          191.23741780822002,
+          238.0880719178082,
+          39.15045205479436,
+          193.0160639269401,
+          281.54257191780886,
+          44.260646118721525,
+          407.3485901826488,
+          611.2948116438334,
+          114.96285730593637
+        ]
+      }
+    },
+    {
+      "name": "EAMS 0.20",
+      "kind": "eams",
+      "estimator": "ema",
+      "half_life_h": 3,
+      "hysteresis_rel": 0.02,
+      "switch_penalty": 0.2,
+      "cost_budget_mult": 1.15,
+      "lp_every": 2,
+      "lp_trigger_rel": 0.1,
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "latency_weight": 0.0,
+      "extra": {
+        "audit_budget_mult": 1.15,
+        "fixed_carbon": [
+          310.04578652968,
+          191.23741780822002,
+          238.0880719178082,
+          39.15045205479436,
+          193.0160639269401,
+          281.54257191780886,
+          44.260646118721525,
+          407.3485901826488,
+          611.2948116438334,
+          114.96285730593637
+        ]
+      }
+    },
+    {
+      "name": "Simple LP 0.20",
+      "kind": "eams_lp",
+      "estimator": "last",
+      "half_life_h": 3,
+      "hysteresis_rel": 0.0,
+      "switch_penalty": 0.2,
+      "cost_budget_mult": 1.15,
+      "lp_every": 2,
+      "lp_trigger_rel": 0.1,
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "latency_weight": 0.0,
+      "extra": {
+        "audit_budget_mult": 1.15,
+        "fixed_carbon": [
+          310.04578652968,
+          191.23741780822002,
+          238.0880719178082,
+          39.15045205479436,
+          193.0160639269401,
+          281.54257191780886,
+          44.260646118721525,
+          407.3485901826488,
+          611.2948116438334,
+          114.96285730593637
+        ]
+      }
+    }
+  ],
+  "historical_training": "2020 calendar year (demo: 2 days)",
+  "tuning_exclusion_days": 7,
+  "note": "Full-year replay retains controller state; post-tuning slice is retrospective, not independent confirmation. Static-best uses full evaluation horizon; fixed-priority and Mean-carbon LP use hindsight annual means; Historical-mean LP uses prior-year means only."
+}

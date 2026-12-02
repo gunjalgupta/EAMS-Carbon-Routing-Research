@@ -1,0 +1,11 @@
+{
+  "tolerance": 1e-08,
+  "epochs": 8760,
+  "differing_epoch_fraction": 0.0,
+  "differing_variable_fraction": 0.0,
+  "differing_eligible_variable_fraction": 0.0,
+  "max_abs_difference": 5.551115123125783e-17,
+  "demand_weighted_routing_distance": 9.411512224146996e-22,
+  "historical_kg": 406.40964350359747,
+  "retrospective_kg": 406.40964350359747
+}

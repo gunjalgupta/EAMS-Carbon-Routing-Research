@@ -1,0 +1,61 @@
+window,metric,policy_a,policy_b,n,mean_difference,ci95_low,ci95_high
+annual,carbon_kg,Mean-carbon LP,Static-best,5,-24.22846771268619,-24.6542691274282,-23.802666297944178
+annual,carbon_kg,Historical-mean LP,Mean-carbon LP,5,0.0,0.0,0.0
+annual,carbon_kg,Historical-mean LP,Static-best,5,-24.22846771268619,-24.6542691274282,-23.802666297944178
+annual,carbon_kg,Lagged-carbon LP,Mean-carbon LP,5,-3.6686201985119395,-3.6743527328908314,-3.6628876641330477
+annual,carbon_kg,Oracle,Lagged-carbon LP,5,-0.3287671011661473,-0.3321850756713953,-0.3253491266608993
+annual,carbon_kg,EAMS 0.20,Simple LP 0.20,5,3.6019608751951524,3.2537167962440434,3.9502049541462614
+annual,route_changes,Mean-carbon LP,Static-best,5,4592.4,4563.955323284809,4620.84467671519
+annual,route_changes,Historical-mean LP,Mean-carbon LP,5,0.0,0.0,0.0
+annual,route_changes,Historical-mean LP,Static-best,5,4592.4,4563.955323284809,4620.84467671519
+annual,route_changes,Lagged-carbon LP,Mean-carbon LP,5,318.2,296.2081710795265,340.1918289204735
+annual,route_changes,Oracle,Lagged-carbon LP,5,1.6,-7.379557452122544,10.579557452122543
+annual,route_changes,EAMS 0.20,Simple LP 0.20,5,-624.8,-650.9251534494925,-598.6748465505074
+annual,lp_runs,Mean-carbon LP,Static-best,5,8760.0,8760.0,8760.0
+annual,lp_runs,Historical-mean LP,Mean-carbon LP,5,0.0,0.0,0.0
+annual,lp_runs,Historical-mean LP,Static-best,5,8760.0,8760.0,8760.0
+annual,lp_runs,Lagged-carbon LP,Mean-carbon LP,5,0.0,0.0,0.0
+annual,lp_runs,Oracle,Lagged-carbon LP,5,0.0,0.0,0.0
+annual,lp_runs,EAMS 0.20,Simple LP 0.20,5,-3200.8,-3207.3349756479165,-3194.265024352084
+annual,churn_pct,Mean-carbon LP,Static-best,5,1.7420099373131805,1.7345762834777232,1.749443591148638
+annual,churn_pct,Historical-mean LP,Mean-carbon LP,5,0.0,0.0,0.0
+annual,churn_pct,Historical-mean LP,Static-best,5,1.7420099373131805,1.7345762834777232,1.749443591148638
+annual,churn_pct,Lagged-carbon LP,Mean-carbon LP,5,1.2985718237349577,1.2864079433203364,1.310735704149579
+annual,churn_pct,Oracle,Lagged-carbon LP,5,-0.12324812152947776,-0.1337302796510873,-0.11276596340786821
+annual,churn_pct,EAMS 0.20,Simple LP 0.20,5,-0.1721224787100239,-0.17775943347488918,-0.16648552394515861
+annual,p95_mean_ms,Mean-carbon LP,Static-best,5,-0.20264961613065963,-1.7483520028885924,1.343052770627273
+annual,p95_mean_ms,Historical-mean LP,Mean-carbon LP,5,0.0,0.0,0.0
+annual,p95_mean_ms,Historical-mean LP,Static-best,5,-0.20264961613065963,-1.7483520028885924,1.343052770627273
+annual,p95_mean_ms,Lagged-carbon LP,Mean-carbon LP,5,-1.7746206226697268,-1.783887465550926,-1.7653537797885275
+annual,p95_mean_ms,Oracle,Lagged-carbon LP,5,-0.16136780833276987,-0.16796295577726753,-0.1547726608882722
+annual,p95_mean_ms,EAMS 0.20,Simple LP 0.20,5,0.6369227694336643,0.5804135349964038,0.6934320038709249
+post_tuning,carbon_kg,Mean-carbon LP,Static-best,5,-23.611583564528758,-24.021955793358188,-23.201211335699327
+post_tuning,carbon_kg,Historical-mean LP,Mean-carbon LP,5,0.0,0.0,0.0
+post_tuning,carbon_kg,Historical-mean LP,Static-best,5,-23.611583564528758,-24.021955793358188,-23.201211335699327
+post_tuning,carbon_kg,Lagged-carbon LP,Mean-carbon LP,5,-3.6590575508516965,-3.6639983757399794,-3.6541167259634135
+post_tuning,carbon_kg,Oracle,Lagged-carbon LP,5,-0.3271277031793375,-0.33037940652081993,-0.32387599983785503
+post_tuning,carbon_kg,EAMS 0.20,Simple LP 0.20,5,3.5596500194417673,3.2109038964233245,3.90839614246021
+post_tuning,route_changes,Mean-carbon LP,Static-best,5,4503.8,4473.027768209956,4534.5722317900445
+post_tuning,route_changes,Historical-mean LP,Mean-carbon LP,5,0.0,0.0,0.0
+post_tuning,route_changes,Historical-mean LP,Static-best,5,4503.8,4473.027768209956,4534.5722317900445
+post_tuning,route_changes,Lagged-carbon LP,Mean-carbon LP,5,313.2,291.08582824379585,335.31417175620413
+post_tuning,route_changes,Oracle,Lagged-carbon LP,5,2.4,-6.273891793217491,11.073891793217491
+post_tuning,route_changes,EAMS 0.20,Simple LP 0.20,5,-615.6,-638.9716656731061,-592.2283343268939
+post_tuning,lp_runs,Mean-carbon LP,Static-best,5,8592.0,8592.0,8592.0
+post_tuning,lp_runs,Historical-mean LP,Mean-carbon LP,5,0.0,0.0,0.0
+post_tuning,lp_runs,Historical-mean LP,Static-best,5,8592.0,8592.0,8592.0
+post_tuning,lp_runs,Lagged-carbon LP,Mean-carbon LP,5,0.0,0.0,0.0
+post_tuning,lp_runs,Oracle,Lagged-carbon LP,5,0.0,0.0,0.0
+post_tuning,lp_runs,EAMS 0.20,Simple LP 0.20,5,-3139.8,-3148.4650000514716,-3131.1349999485287
+post_tuning,churn_pct,Mean-carbon LP,Static-best,5,1.741788526221135,1.7341052981194651,1.7494717543228049
+post_tuning,churn_pct,Historical-mean LP,Mean-carbon LP,5,0.0,0.0,0.0
+post_tuning,churn_pct,Historical-mean LP,Static-best,5,1.741788526221135,1.7341052981194651,1.7494717543228049
+post_tuning,churn_pct,Lagged-carbon LP,Mean-carbon LP,5,1.3155291499434276,1.303539915667432,1.3275183842194231
+post_tuning,churn_pct,Oracle,Lagged-carbon LP,5,-0.12730898077201083,-0.13818352343147178,-0.11643443811254989
+post_tuning,churn_pct,EAMS 0.20,Simple LP 0.20,5,-0.17537614605048654,-0.180722753106858,-0.17002953899411508
+post_tuning,p95_mean_ms,Mean-carbon LP,Static-best,5,-0.20317630456213748,-1.7483947422016215,1.3420421330773464
+post_tuning,p95_mean_ms,Historical-mean LP,Mean-carbon LP,5,0.0,0.0,0.0
+post_tuning,p95_mean_ms,Historical-mean LP,Static-best,5,-0.20317630456213748,-1.7483947422016215,1.3420421330773464
+post_tuning,p95_mean_ms,Lagged-carbon LP,Mean-carbon LP,5,-1.7880638875269141,-1.7960773607145724,-1.780050414339256
+post_tuning,p95_mean_ms,Oracle,Lagged-carbon LP,5,-0.1618719891559522,-0.16840221605230038,-0.155341762259604
+post_tuning,p95_mean_ms,EAMS 0.20,Simple LP 0.20,5,0.6270032695477482,0.5712134444019913,0.6827930946935051

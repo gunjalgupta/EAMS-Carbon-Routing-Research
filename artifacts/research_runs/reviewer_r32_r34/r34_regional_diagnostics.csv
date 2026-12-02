@@ -1,0 +1,21 @@
+region,policy,eligible_pairs,traffic_share,mean_utilization,max_utilization,nonzero_traffic_epochs
+virginia,Historical-mean LP,5,0.0,0.0,0.0,0
+virginia,Mean-carbon LP,5,0.0,0.0,0.0,0
+new-york,Historical-mean LP,5,0.3450385012951333,0.26612738320291934,0.7143289373474782,8760
+new-york,Mean-carbon LP,5,0.3450385012951333,0.26612738320291934,0.7143289373474782,8760
+boston,Historical-mean LP,5,0.0,0.0,0.0,0
+boston,Mean-carbon LP,5,0.0,0.0,0.0,0
+oregon,Historical-mean LP,3,0.17822016645490563,0.6613617653328608,0.8000000000000003,8760
+oregon,Mean-carbon LP,3,0.17822016645490563,0.6613617653328608,0.8000000000000003,8760
+california,Historical-mean LP,4,0.05405611307600032,0.07318104985650317,0.21651056006042496,8760
+california,Mean-carbon LP,4,0.05405611307600032,0.07318104985650317,0.21651056006042496,8760
+frankfurt,Historical-mean LP,4,0.0,0.0,0.0,0
+frankfurt,Mean-carbon LP,4,0.0,0.0,0.0,0
+stockholm,Historical-mean LP,1,0.05919169664916524,0.3053623686905414,0.8000000000000003,8760
+stockholm,Mean-carbon LP,1,0.05919169664916524,0.3053623686905414,0.8000000000000003,8760
+amsterdam,Historical-mean LP,4,0.0,0.0,0.0,0
+amsterdam,Mean-carbon LP,4,0.0,0.0,0.0,0
+warsaw,Historical-mean LP,4,0.0,0.0,0.0,0
+warsaw,Mean-carbon LP,4,0.0,0.0,0.0,0
+madrid,Historical-mean LP,4,0.3634935225247954,0.2819997523653887,0.7200844845562844,8760
+madrid,Mean-carbon LP,4,0.3634935225247954,0.2819997523653887,0.7200844845562844,8760
